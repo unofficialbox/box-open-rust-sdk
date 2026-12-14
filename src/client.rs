@@ -3,6 +3,7 @@
 /// The Box SDK client: one manager per API area over a shared session.
 pub struct Client {
     pub ai: crate::managers::ai::AiManager,
+    pub ai_sessions: crate::managers::ai_sessions::AiSessionsManager,
     pub ai_studio: crate::managers::ai_studio::AiStudioManager,
     pub app_item_associations: crate::managers::app_item_associations::AppItemAssociationsManager,
     pub archives: crate::managers::archives::ArchivesManager,
@@ -105,6 +106,7 @@ impl Client {
         let session = std::sync::Arc::new(session);
         Self {
             ai: crate::managers::ai::AiManager::new(session.clone()),
+            ai_sessions: crate::managers::ai_sessions::AiSessionsManager::new(session.clone()),
             ai_studio: crate::managers::ai_studio::AiStudioManager::new(session.clone()),
             app_item_associations: crate::managers::app_item_associations::AppItemAssociationsManager::new(session.clone()),
             archives: crate::managers::archives::ArchivesManager::new(session.clone()),

@@ -42,7 +42,7 @@ let result = client.search.query_by_metadata(schemas::MetadataQuery { /* … */ 
 | `include_recent_shared_links` | query | `bool` | no |
 | `fields` | query | `Vec<String>` | no |
 | `offset` | query | `i64` | no |
-| `deleted_user_ids` | query | `Vec<String>` | no |
+| `deleter_user_ids` | query | `Vec<String>` | no |
 | `deleted_at_range` | query | `Vec<String>` | no |
 
 **Returns:** `SearchResultsResponse`

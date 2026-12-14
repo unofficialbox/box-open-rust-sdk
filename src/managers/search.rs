@@ -24,7 +24,7 @@ pub struct SearchGetOptions {
     pub include_recent_shared_links: Option<bool>,
     pub fields: Option<Vec<String>>,
     pub offset: Option<i64>,
-    pub deleted_user_ids: Option<Vec<String>>,
+    pub deleter_user_ids: Option<Vec<String>>,
     pub deleted_at_range: Option<Vec<String>>,
 }
 
@@ -121,8 +121,8 @@ impl SearchManager {
         if let Some(value) = opts.offset {
             req = runtime::with_query(req, "offset", &value.to_string());
         }
-        if let Some(value) = opts.deleted_user_ids {
-            req = runtime::with_query(req, "deleted_user_ids", &value.join(","));
+        if let Some(value) = opts.deleter_user_ids {
+            req = runtime::with_query(req, "deleter_user_ids", &value.join(","));
         }
         if let Some(value) = opts.deleted_at_range {
             req = runtime::with_query(req, "deleted_at_range", &value.join(","));
